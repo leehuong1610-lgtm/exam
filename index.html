@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ban Công Nghệ - Aqua Nebula Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --color-midnight: #061826;
+            --color-steel: #1C4E75;
+            --color-teal: #2FA0C6;
+            --color-surf: #58C9F3;
+            --color-glacier: #BDE5FF;
+            --bg-soft: #F0F9FF; 
+            --shadow-clay: 12px 12px 24px #cbdbe8, -12px -12px 24px #ffffff;
+            --shadow-inset: inset 6px 6px 12px rgba(28, 78, 117, 0.05), inset -6px -6px 12px #ffffff;
+            
+            /* Spacing System */
+            --section-gap-mobile: 6rem;
+            --section-gap-desktop: 12rem;
+            --element-gap: 2.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--color-midnight);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            padding: 1.5rem 1rem;
+        }
+
+        @media (min-width: 768px) {
+            body { padding: 2rem 4rem; }
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Utility Layouts */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .gap-4 { gap: 1rem; }
+        .gap-8 { gap: 2rem; }
+        .gap-10 { gap: 2.5rem; }
+
+        .grid { display: grid; gap: 2.5rem; }
+        .grid-2 { grid-template-columns: repeat(1, 1fr); }
+        .grid-3 { grid-template-columns: repeat(1, 1fr); }
+        .grid-4 { grid-template-columns: repeat(1, 1fr); }
+
+        @media (min-width: 768px) {
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* Typography */
+        .text-center { text-align: center; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .uppercase { text-transform: uppercase; }
+        .italic { font-style: italic; }
+
+        /* Claymorphism Styling */
+        .clay-card {
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: var(--shadow-clay);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 2.5rem;
+        }
+
+        .clay-card:hover {
+            transform: translateY(-8px) scale(1.01);
+        }
+
+        .clay-btn {
+            background: linear-gradient(135deg, var(--color-teal), var(--color-steel));
+            color: white;
+            border-radius: 30px;
+            box-shadow: 6px 6px 15px rgba(47, 160, 198, 0.3), 
+                        inset -4px -4px 8px rgba(0,0,0,0.2), 
+                        inset 4px 4px 8px rgba(255,255,255,0.2);
+            border: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            padding: 0.85rem 2.5rem;
+            cursor: pointer;
+        }
+
+        .clay-btn-secondary {
+            background: #ffffff;
+            color: var(--color-teal);
+            border-radius: 30px;
+            box-shadow: var(--shadow-clay);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            padding: 1.25rem 3.5rem;
+            cursor: pointer;
+        }
+
+        .clay-btn:active {
+            transform: scale(0.96);
+        }
+
+        .clay-inset {
+            background: rgba(189, 229, 255, 0.2);
+            box-shadow: var(--shadow-inset);
+            border-radius: 35px;
+        }
+
+        /* Elements */
+        .section-tag {
+            background: var(--color-glacier);
+            color: var(--color-steel);
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+        }
+
+        .text-aqua-gradient {
+            background: linear-gradient(to right, var(--color-midnight), var(--color-teal), var(--color-surf));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tech-badge {
+            background: var(--bg-soft);
+            color: var(--color-steel);
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 0.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        /* Navigation Specific */
+        nav {
+            position: sticky;
+            top: 1.5rem;
+            z-index: 100;
+            margin-bottom: 5rem;
+        }
+
+        nav .clay-card {
+            padding: 1rem 2.5rem;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        @media (min-width: 1024px) {
+            nav { margin-bottom: 8rem; }
+        }
+
+        .nav-links { gap: 2.5rem; display: none; }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+        .nav-links a { opacity: 0.8; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--color-teal); opacity: 1; }
+
+        /* Sections */
+        section { 
+            margin-bottom: var(--section-gap-mobile); 
+        }
+
+        @media (min-width: 1024px) {
+            section { margin-bottom: var(--section-gap-desktop); }
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.15;
+            color: var(--color-steel);
+            margin-bottom: 2rem;
+        }
+        @media (min-width: 768px) { .hero h1 { font-size: 5rem; } }
+
+        .hero p {
+            color: #64748b;
+            font-size: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto 3.5rem;
+            line-height: 1.6;
+        }
+
+        .benefits-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 4rem; margin-top: 5rem; }
+        @media (min-width: 768px) { .benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        /* FAQ */
+        .faq-item { margin-bottom: 1.8rem; }
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 1.8rem 2.2rem;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 2.5rem;
+        }
+        .faq-item.active .faq-answer { max-height: 350px; }
+        .faq-answer p {
+            padding: 2rem 0 2.5rem 2rem;
+            border-left: 5px solid var(--color-glacier);
+            color: #64748b;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* Spheres */
+        .clay-sphere { position: absolute; border-radius: 50%; z-index: -1; filter: blur(2px); }
+        .sphere-midnight { width: 220px; height: 220px; background: var(--color-midnight); top: 5%; left: -60px; opacity: 0.08; box-shadow: inset -25px -25px 50px rgba(0,0,0,0.5); }
+        .sphere-glacier { width: 180px; height: 180px; background: var(--color-glacier); bottom: 15%; right: 2%; opacity: 0.6; box-shadow: inset -15px -15px 35px rgba(0,0,0,0.1); }
+        .sphere-teal { width: 100px; height: 100px; background: var(--color-teal); top: 40%; right: 10%; opacity: 0.3; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(8deg); }
+        }
+        .floating { animation: float 8s ease-in-out infinite; }
+
+        /* Project Cards Extra */
+        .project-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .project-img-container { height: 14rem; margin: 1.2rem; border-radius: 36px; overflow: hidden; }
+        .project-img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0.95; }
+        .project-card:hover img { transform: scale(1.15); opacity: 1; }
+        .project-content { padding: 0 2.5rem 2.5rem 2.5rem; }
+
+        /* --- Footer Redesign: Modern Aqua Theme --- */
+        footer { margin-top: 4rem; margin-bottom: 2rem; }
+        
+        .footer-wrapper {
+            background: linear-gradient(180deg, var(--color-midnight) 0%, #030a10 100%);
+            color: white;
+            border-radius: 60px;
+            padding: 5rem 3rem 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(6, 24, 38, 0.5);
+        }
+
+        /* Subtle Glow Effect */
+        .footer-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: var(--color-teal);
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .footer-cta-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 3.5rem;
+            margin-bottom: 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-cta-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, var(--color-surf));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-content-main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-content-main { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .footer-content-main { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        .footer-brand .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .footer-brand .logo-wrap { justify-content: center; }
+        }
+
+        .mini-logo {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: white;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--color-midnight);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            font-size: 1.4rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--color-surf);
+        }
+
+        @media (max-width: 640px) {
+            .footer-column h4::after { left: 50%; transform: translateX(-50%); }
+        }
+
+        .footer-links-list li { margin-bottom: 1rem; }
+        .footer-links-list a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .footer-links-list a:hover { color: var(--color-surf); padding-left: 5px; }
+
+        .footer-social-grid {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 640px) {
+            .footer-social-grid { justify-content: center; }
+        }
+
+        .social-circle {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .social-circle:hover {
+            background: var(--color-teal);
+            border-color: var(--color-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(47, 160, 198, 0.3);
+        }
+
+        .social-circle svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        @media (max-width: 640px) {
+            .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+
+        .footer-bottom span { letter-spacing: 0.2em; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <!-- Aqua spheres decoration -->
+    <div class="clay-sphere sphere-midnight floating"></div>
+    <div class="clay-sphere sphere-glacier floating" style="animation-delay: 2s;"></div>
+    <div class="clay-sphere sphere-teal floating" style="animation-delay: 1s;"></div>
+
+    <!-- Navigation -->
+    <nav class="container">
+        <div class="clay-card flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="clay-btn" style="width: 3.2rem; height: 3.2rem; padding: 0; font-size: 1.3rem; box-shadow: none;">B</div>
+                <span class="font-bold text-aqua-gradient uppercase" style="font-size: 1.4rem; letter-spacing: -1px;">Ban Công Nghệ</span>
+            </div>
+            <div class="nav-links font-bold">
+                <a href="#about">Giới thiệu</a>
+                <a href="#training">Kỹ năng</a>
+                <a href="#projects">Dự án</a>
+                <a href="#roadmap">Hành trình</a>
+            </div>
+            <button class="clay-btn uppercase" style="font-size: 0.75rem; letter-spacing: 0.1em;">Tham gia</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="container hero text-center" style="margin-bottom: var(--section-gap-mobile);">
+        <div class="section-tag">Hải trình công nghệ • Khám phá tương lai</div>
+        <h1 class="font-extrabold">Đại dương <span class="text-aqua-gradient">tri thức</span> <br> vẫy gọi các BCN-ers</h1>
+        <p class="font-bold">Môi trường chuyên nghiệp để K22 tự tin bơi lội trong thế giới lập trình và kỹ thuật đỉnh cao.</p>
+        <div class="flex flex-wrap justify-center gap-8">
+            <a href="#about" class="clay-btn" style="padding: 1.4rem 3.5rem; font-size: 1.1rem;">Khởi hành ngay</a>
+            <a href="#projects" class="clay-btn-secondary">Xem dự án</a>
+        </div>
+    </header>
+
+    <!-- Section: About -->
+    <section id="about" class="container">
+        <div class="grid grid-2 items-center" style="gap: 6rem;">
+            <div class="clay-card clay-inset" style="padding: 1.5rem; aspect-ratio: 4/3; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Đội ngũ" style="width: 100%; height: 100%; object-fit: cover; border-radius: 35px; mix-blend-mode: multiply; opacity: 0.85;">
+            </div>
+            <div>
+                <h2 style="font-size: 2.8rem; margin-bottom: 2rem; color: var(--color-steel);">Chúng tôi là ai?</h2>
+                <p style="font-size: 1.15rem; line-height: 2; color: #64748b;">
+                    Ban Công Nghệ (BCN) là nơi hội tụ những "thợ lặn" tài ba trong thế giới mã nguồn. Chúng mình tin rằng mỗi cá nhân là một giọt nước, nhưng cùng nhau, chúng mình là một đại dương sức mạnh. 
+                    <br><br>
+                    Tại đây, bạn không chỉ được học code, mà còn được đắm mình trong một môi trường sáng tạo không giới hạn, nơi những ý tưởng điên rồ nhất có thể trở thành sản phẩm thực tế phục vụ cộng đồng sinh viên.
+                </p>
+                <div style="margin-top: 3rem;">
+                    <a href="#projects" class="clay-btn" style="background: var(--color-glacier); color: var(--color-steel); box-shadow: var(--shadow-clay);">Khám phá văn hóa BCN</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Benefits -->
+    <section class="container">
+        <div class="clay-card text-center" style="padding: 6rem 4rem;">
+            <h2 style="font-size: 2.8rem; margin-bottom: 1.5rem;">Tại sao chọn BCN?</h2>
+            <p style="color: #64748b; margin-bottom: 5rem; max-width: 600px; margin-left: auto; margin-right: auto;">Khám phá những giá trị cốt lõi mà bạn sẽ nhận được khi trở thành một mảnh ghép của ban.</p>
+            <div class="benefits-grid">
+                <div>
+                    <div class="clay-inset flex items-center justify-center" style="width: 6rem; height: 6rem; margin: 0 auto 2rem; font-size: 2.8rem; background: white;">🔬</div>
+                    <h3 class="font-bold" style="color: var(--color-steel); margin-bottom: 1.2rem; font-size: 1.3rem;">Đào tạo chuyên sâu</h3>
+                    <p style="font-size: 0.95rem; color: #94a3b8; line-height: 1.7;">Tiếp cận các công nghệ mới nhất một cách bài bản và hệ thống.</p>
+                </div>
+                <div>
+                    <div class="clay-inset flex items-center justify-center" style="width: 6rem; height: 6rem; margin: 0 auto 2rem; font-size: 2.8rem; background: white;">💎</div>
+                    <h3 class="font-bold" style="color: var(--color-steel); margin-bottom: 1.2rem; font-size: 1.3rem;">CV ấn tượng</h3>
+                    <p style="font-size: 0.95rem; color: #94a3b8; line-height: 1.7;">Xây dựng Portfolio đỉnh cao với các dự án thực chiến từ năm nhất.</p>
+                </div>
+                <div>
+                    <div class="clay-inset flex items-center justify-center" style="width: 6rem; height: 6rem; margin: 0 auto 2rem; font-size: 2.8rem; background: white;">🐋</div>
+                    <h3 class="font-bold" style="color: var(--color-steel); margin-bottom: 1.2rem; font-size: 1.3rem;">Môi trường mở</h3>
+                    <p style="font-size: 0.95rem; color: #94a3b8; line-height: 1.7;">Kết nối cùng các tiền bối và chuyên gia trong lĩnh vực kỹ thuật.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Projects -->
+    <section id="projects" class="container">
+        <div class="text-center" style="margin-bottom: 5rem;">
+            <div class="section-tag">Sản phẩm thực chiến</div>
+            <h2 style="font-size: 2.8rem;">Hệ sinh thái dự án</h2>
+        </div>
+        <div class="grid grid-3" style="gap: 3rem;">
+            <!-- Project 1 -->
+            <div class="clay-card project-card group">
+                <div class="project-img-container clay-inset">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Project 1">
+                </div>
+                <div class="project-content">
+                    <div class="flex flex-wrap" style="margin-bottom: 1.2rem;">
+                        <span class="tech-badge">React JS</span>
+                        <span class="tech-badge">Firebase</span>
+                    </div>
+                    <h3 class="font-bold" style="color: var(--color-steel); font-size: 1.35rem; margin-bottom: 1rem;">Hệ thống Quản lý Sinh viên</h3>
+                    <p style="font-size: 0.9rem; color: #64748b; line-height: 1.7; margin-bottom: 2rem;">Nền tảng giúp sinh viên tra cứu lịch học, điểm số và đăng ký hoạt động.</p>
+                    <a href="#" style="color: var(--color-teal); font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem;">Xem chi tiết →</a>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="clay-card project-card">
+                <div class="project-img-container clay-inset">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800" alt="Project 2">
+                </div>
+                <div class="project-content">
+                    <div class="flex flex-wrap" style="margin-bottom: 1.2rem;">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">AI</span>
+                    </div>
+                    <h3 class="font-bold" style="color: var(--color-steel); font-size: 1.35rem; margin-bottom: 1rem;">BCN Chatbot Assistant</h3>
+                    <p style="font-size: 0.9rem; color: #64748b; line-height: 1.7; margin-bottom: 2rem;">Trợ lý ảo thông minh hỗ trợ giải đáp thắc mắc về tuyển sinh 24/7.</p>
+                    <a href="#" style="color: var(--color-teal); font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem;">Xem chi tiết →</a>
+                </div>
+            </div>
+            <!-- Project 3 -->
+            <div class="clay-card project-card">
+                <div class="project-img-container clay-inset">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800" alt="Project 3">
+                </div>
+                <div class="project-content">
+                    <div class="flex flex-wrap" style="margin-bottom: 1.2rem;">
+                        <span class="tech-badge">Flutter</span>
+                        <span class="tech-badge">Dart</span>
+                    </div>
+                    <h3 class="font-bold" style="color: var(--color-steel); font-size: 1.35rem; margin-bottom: 1rem;">Ứng dụng Check-in Sự kiện</h3>
+                    <p style="font-size: 0.9rem; color: #64748b; line-height: 1.7; margin-bottom: 2rem;">Giải pháp quét mã QR nhanh chóng quản lý khách tham dự Workshop.</p>
+                    <a href="#" style="color: var(--color-teal); font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem;">Xem chi tiết →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: FAQ -->
+    <section id="faq" class="container" style="max-width: 850px;">
+        <h2 class="text-center italic font-bold" style="font-size: 2.8rem; margin-bottom: 5rem; color: var(--color-teal);">Góc giải đáp</h2>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="clay-card faq-header">
+                <span class="font-bold" style="color: var(--color-steel); font-size: 1.2rem;">Em chưa biết code có vào được ban không?</span>
+                <span style="font-size: 1.8rem; color: var(--color-surf);">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Được chứ em! BCN luôn mở cửa cho mọi tâm hồn đam mê. Chúng mình sẽ đào tạo em từ con số 0 với lộ trình bài bản nhất.</p>
+            </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="clay-card faq-header">
+                <span class="font-bold" style="color: var(--color-steel); font-size: 1.2rem;">Lịch sinh hoạt ban mình như thế nào?</span>
+                <span style="font-size: 1.8rem; color: var(--color-surf);">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Ban sinh hoạt định kỳ vào tối cuối tuần để không trùng lịch học. Ngoài ra các nhóm nhỏ dự án sẽ linh hoạt học tập theo thời gian rảnh của các thành viên.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Improved Footer Section -->
+    <footer class="container">
+        <div class="footer-wrapper">
+            <!-- Footer CTA -->
+            <div class="footer-cta-box">
+                <h3>Sẵn sàng bứt phá giới hạn?</h3>
+                <p style="color: rgba(255, 255, 255, 0.6); margin-bottom: 2.5rem; max-width: 500px;">Trở thành một phần của đội ngũ phát triển công nghệ hàng đầu và xây dựng tương lai cùng chúng tôi.</p>
+                <button class="clay-btn" style="padding: 1.2rem 4rem; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(47, 160, 198, 0.4);">Gia nhập BCN ngay</button>
+            </div>
+
+            <!-- Footer Main Content -->
+            <div class="footer-content-main">
+                <div class="footer-brand">
+                    <div class="logo-wrap">
+                        <div class="mini-logo">B</div>
+                        <span class="font-bold uppercase" style="letter-spacing: 0.1em; font-size: 1.1rem;">Ban Công Nghệ</span>
+                    </div>
+                    <p>Đơn vị kỹ thuật nòng cốt, nơi ươm mầm tài năng và hiện thực hóa các giải pháp công nghệ sáng tạo.</p>
+                    <div class="footer-social-grid">
+                        <a href="#" class="social-circle" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-circle" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-circle" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Khám phá</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#projects">Các dự án</a></li>
+                        <li><a href="#training">Chương trình đào tạo</a></li>
+                        <li><a href="#faq">Câu hỏi thường gặp</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Văn phòng</h4>
+                    <ul class="footer-links-list">
+                        <li><p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Phòng 402, Tòa nhà C7</p></li>
+                        <li><p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Đại học Bách Khoa Hà Nội</p></li>
+                        <li><p style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">Số 1 Đại Cồ Việt, Hai Bà Trưng</p></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Liên hệ</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="mailto:contact@bcn.hust.edu.vn">contact@bcn.hust.edu.vn</a></li>
+                        <li><a href="tel:0987654321">098.765.4321</a></li>
+                        <li><a href="#">Hỗ trợ kỹ thuật</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 BAN CÔNG NGHỆ • AQUA NEBULA EDITION</span>
+                <div style="display: flex; gap: 2rem;">
+                    <a href="#" style="color: inherit;">Chính sách</a>
+                    <a href="#" style="color: inherit;">Điều khoản</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            const isActive = element.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+                const span = i.querySelector('.faq-header span:last-child');
+                if (span) span.innerText = '+';
+            });
+            if (!isActive) {
+                element.classList.add('active');
+                const span = element.querySelector('.faq-header span:last-child');
+                if (span) span.innerText = '×';
+            }
+        }
+
+        // Smooth scroll adjustment
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 120,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
